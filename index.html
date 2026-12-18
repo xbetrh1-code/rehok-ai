@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>REHOK AI - Video Platform</title>
+<style>
+:root {
+  --bg:#080d18;
+  --panel:#111b2d;
+  --panel2:#17243a;
+  --blue:#2589ff;
+  --text:#f1f5ff;
+  --muted:#91a1ba;
+  --border:#263650;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;background:#0c1423;border-left:1px solid var(--border);
+ padding:22px 15px;position:fixed;right:0;top:0;bottom:0;
+ overflow:auto;z-index:5;
+}
+.logo{font-size:25px;font-weight:bold;color:#fff;margin:5px 10px 30px}
+.logo span{color:var(--blue)}
+.nav-label{color:var(--muted);font-size:12px;margin:22px 12px 10px}
+.nav button{
+ width:100%;border:0;background:transparent;color:#aab8ce;
+ padding:13px 12px;border-radius:9px;text-align:right;
+ margin:3px 0;
+}
+.nav button:hover,.nav button.active{
+ background:#182c49;color:white;
+}
+.main{margin-right:245px;width:calc(100% - 245px);padding:25px}
+.topbar{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin-bottom:30px;flex-wrap:wrap;
+}
+.topbar h2{margin:0;font-size:23px}
+.small{color:var(--muted);font-size:13px}
+.btn{
+ border:0;border-radius:9px;padding:11px 16px;
+ background:var(--blue);color:white;font-weight:bold;
+}
+.btn.secondary{background:var(--panel2);border:1px solid var(--border)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:14px;padding:19px;margin-bottom:16px;
+}
+.stat{font-size:27px;font-weight:bold;margin:14px 0 5px}
+.icon{font-size:24px}
+.section{display:none}
+.section.active{display:block}
+.section-title{margin:0 0 20px;font-size:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input,select,textarea{
+ width:100%;background:#0b1423;color:white;
+ border:1px solid var(--border);border-radius:8px;
+ padding:12px;margin:7px 0 15px;outline:none;
+}
+textarea{min-height:100px;resize:vertical}
+label{font-size:13px;color:#b9c7da}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{padding:13px;text-align:right;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--muted)}
+.table-wrap{overflow:auto}
+.tag{background:#173d36;color:#67e4b5;padding:5px 9px;border-radius:20px;font-size:11px}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.hero{
+ padding:27px;border-radius:16px;
+ background:linear-gradient(120deg,#112c50,#111b2d);
+ border:1px solid #24466f;margin-bottom:20px;
+}
+.hero h1{font-size:30px;margin:10px 0}
+.hero p{color:#b6c8e3;line-height:1.8}
+.notice{
+ padding:13px;border:1px solid #66532b;
+ background:#302715;color:#f5d99b;
+ border-radius:9px;font-size:13px;line-height:1.7;
+ margin:15px 0;
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.mobile-head{display:none}
+@media(max-width:850px){
+ .sidebar{width:205px}
+ .main{margin-right:205px;width:calc(100% - 205px);padding:17px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .sidebar{position:relative;width:100%;height:auto;bottom:auto;
+ right:auto;padding:12px}
+ .app{display:block}
+ .logo{margin:5px 8px 12px}
+ .nav-label{display:none}
+ .nav{display:flex;overflow-x:auto;gap:5px}
+ .nav button{white-space:nowrap;width:auto;padding:10px}
+ .main{margin:0;width:100%;padding:15px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .two{grid-template-columns:1fr}
+ .card{padding:14px}
+ .hero h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+ <div class="logo">REHOK <span>AI</span></div>
+ <div class="nav-label" data-en="MAIN MENU" data-ar="القائمة الرئيسية">القائمة الرئيسية</div>
+ <nav class="nav">
+  <button class="active" data-page="home" data-en="⌂ Dashboard" data-ar="⌂ لوحة التحكم">⌂ لوحة التحكم</button>
+  <button data-page="studio" data-en="✦ AI Studio" data-ar="✦ استوديو الفيديو">✦ استوديو الفيديو</button>
+  <button data-page="videos" data-en="▣ My Videos" data-ar="▣ فيديوهاتي">▣ فيديوهاتي</button>
+  <button data-page="schedule" data-en="◷ Scheduler" data-ar="◷ جدولة النشر">◷ جدولة النشر</button>
+  <button data-page="youtube" data-en="▶ YouTube" data-ar="▶ يوتيوب">▶ يوتيوب</button>
+  <button data-page="settings" data-en="⚙ Settings" data-ar="⚙ الإعدادات">⚙ الإعدادات</button>
+ </nav>
+ <div class="nav-label" data-en="ACCOUNT" data-ar="الحساب">الحساب</div>
+ <div class="small" style="padding:12px">REHOK AI · Version 1.0</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <div>
+  <h2 id="pageTitle">لوحة التحكم</h2>
+  <div class="small" id="welcome">مرحبا بك في REHOK AI</div>
+ </div>
+ <div class="actions">
+  <button class="btn secondary" id="language">English</button>
+  <button class="btn" onclick="showPage('studio')">+ مشروع جديد</button>
+ </div>
+</header>
+
+<section class="section active" id="home">
+ <div class="hero">
+  <div class="small">WELCOME TO REHOK AI</div>
+  <h1 data-en="Create. Manage. Publish." data-ar="أنشئ. نظّم. انشر.">أنشئ. نظّم. انشر.</h1>
+  <p data-en="Your video content workspace. Manage your projects and prepare your videos for publishing from one place."
+     data-ar="منصة واحدة لإدارة مشاريع الفيديو وتجهيز المحتوى وتنظيم النشر.">
+     منصة واحدة لإدارة مشاريع الفيديو وتجهيز المحتوى وتنظيم النشر.
+  </p>
+  <button class="btn" onclick="showPage('studio')" data-en="Start a project" data-ar="ابدأ مشروعاً">ابدأ مشروعاً</button>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="icon">🎬</div><div class="stat" id="videoCount">0</div><div class="small" data-en="My videos" data-ar="فيديوهاتي">فيديوهاتي</div></div>
+  <div class="card"><div class="icon">📅</div><div class="stat" id="scheduleCount">0</div><div class="small" data-en="Scheduled" data-ar="مجدولة">مجدولة</div></div>
+  <div class="card"><div class="icon">📁</div><div class="stat" id="projectCount">0</div><div class="small" data-en="Projects" data-ar="المشاريع">المشاريع</div></div>
+  <div class="card"><div class="icon">▶️</div><div class="stat">—</div><div class="small" data-en="YouTube status" data-ar="حالة يوتيوب">حالة يوتيوب</div></div>
+ </div>
+ <div class="card">
+  <h3 data-en="Recent activity" data-ar="آخر النشاطات">آخر النشاطات</h3>
+  <div id="activity" class="empty">لا توجد نشاطات بعد. ابدأ مشروعك الأول!</div>
+ </div>
+ <div class="notice" data-en="Free-first mode: this dashboard currently saves demo data in this browser. Cloud database, AI generation and automatic publishing require additional service connections."
+ data-ar="الوضع المجاني أولاً: لوحة التحكم تحفظ حالياً بيانات تجريبية في هذا المتصفح. قاعدة البيانات السحابية وتوليد الذكاء الاصطناعي والنشر الآلي تحتاج إلى ربط خدمات خارجية.">
+ الوضع المجاني أولاً: لوحة التحكم تحفظ حالياً بيانات تجريبية في هذا المتصفح. قاعدة البيانات السحابية وتوليد الذكاء الاصطناعي والنشر الآلي تحتاج إلى ربط خدمات خارجية.
+ </div>
+</section>
+
+<section class="section" id="studio">
+ <h2 class="section-title" data-en="AI Video Studio" data-ar="استوديو الفيديو">استوديو الفيديو</h2>
+ <div class="card">
+  <h3 data-en="Create a video project" data-ar="إنشاء مشروع فيديو">إنشاء مشروع فيديو</h3>
+  <label data-en="Project name" data-ar="اسم المشروع">اسم المشروع</label>
+  <input id="projectName" placeholder="مثلاً: فيديو غريب الأطوار">
+  <label data-en="Video topic" data-ar="موضوع الفيديو">موضوع الفيديو</label>
+  <textarea id="topic" placeholder="اكتب فكرة الفيديو أو وصفه..."></textarea>
+  <label data-en="Platform" data-ar="المنصة">المنصة</label>
+  <select id="platform">
+   <option>YouTube</option><option>TikTok</option><option>Facebook</option><option>Instagram</option>
+  </select>
+  <label data-en="Video format" data-ar="نوع الفيديو">نوع الفيديو</label>
+  <select id="format">
+   <option>Shorts (9:16)</option><option>Landscape (16:9)</option><option>Square (1:1)</option>
+  </select>
+  <button class="btn" onclick="createProject()" data-en="Save project" data-ar="حفظ المشروع">حفظ المشروع</button>
+ </div>
+ <div class="notice" data-en="This first version organizes your video ideas. Actual AI video generation will be connected to a generation provider in a later phase."
+ data-ar="هذه النسخة تنظم أفكار الفيديوهات فقط. سنربط توليد الفيديو بالذكاء الاصطناعي في مرحلة لاحقة.">
+ هذه النسخة تنظم أفكار الفيديوهات فقط. سنربط توليد الفيديو بالذكاء الاصطناعي في مرحلة لاحقة.
+ </div>
+</section>
+
+<section class="section" id="videos">
+ <h2 class="section-title" data-en="My video library" data-ar="مكتبة الفيديوهات">مكتبة الفيديوهات</h2>
+ <div class="card">
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>المشروع</th><th>المنصة</th><th>الصيغة</th><th>التاريخ</th></tr></thead>
+    <tbody id="videoTable"></tbody>
+   </table>
+  </div>
+  <div id="videoEmpty" class="empty">لا توجد فيديوهات أو مشاريع محفوظة.</div>
+ </div>
+</section>
+
+<section class="section" id="schedule">
+ <h2 class="section-title" data-en="Publishing scheduler" data-ar="جدولة النشر">جدولة النشر</h2>
+ <div class="card">
+  <h3 data-en="Plan a publication" data-ar="تحديد موعد للنشر">تحديد موعد للنشر</h3>
+  <label data-en="Video title" data-ar="عنوان الفيديو">عنوان الفيديو</label>
+  <input id="scheduleTitle" placeholder="عنوان الفيديو">
+  <label data-en="Platform" data-ar="المنصة">المنصة</label>
+  <select id="schedulePlatform"><option>YouTube</option><option>TikTok</option><option>Facebook</option><option>Instagram</option></select>
+  <label data-en="Publication date and time" data-ar="تاريخ ووقت النشر">تاريخ ووقت النشر</label>
+  <input id="scheduleDate" type="datetime-local">
+  <button class="btn" onclick="addSchedule()" data-en="Save schedule" data-ar="حفظ الموعد">حفظ الموعد</button>
+ </div>
+ <div class="card">
+  <h3 data-en="Upcoming publications" data-ar="مواعيد النشر">مواعيد النشر</h3>
+  <div id="scheduleList" class="empty">لا توجد مواعيد محفوظة.</div>
+ </div>
+ <div class="notice" data-en="Saving a schedule here does not publish a video automatically. Automatic publishing will need a connected platform API and secure authorization."
+ data-ar="حفظ الموعد هنا لا ينشر الفيديو تلقائياً. النشر الآلي يحتاج ربط واجهة المنصة وتفويضاً آمناً.">
+ حفظ الموعد هنا لا ينشر الفيديو تلقائياً. النشر الآلي يحتاج ربط واجهة المنصة وتفويضاً آمناً.
+ </div>
+</section>
+
+<section class="section" id="youtube">
+ <h2 class="section-title">YouTube Integration</h2>
+ <div class="card">
+  <div class="icon">▶️</div>
+  <h3 data-en="Connect your YouTube channel" data-ar="ربط قناة يوتيوب">ربط قناة يوتيوب</h3>
+  <p class="small" data-en="Secure Google authorization will be added in the backend integration phase."
+  data-ar="سنضيف تفويض Google الآمن في مرحلة ربط الخادم.">
+  سنضيف تفويض Google الآمن في مرحلة ربط الخادم.
+  </p>
+  <button class="btn secondary" disabled data-en="Connect YouTube (coming soon)" data-ar="ربط يوتيوب (قريباً)">ربط يوتيوب (قريباً)</button>
+  <div class="notice" data-en="Not connected. No Google account access has been requested."
+  data-ar="غير متصل. لم نطلب أي صلاحية للدخول إلى حساب Google.">
+  غير متصل. لم نطلب أي صلاحية للدخول إلى حساب Google.
+  </div>
+ </div>
+</section>
+
+<section class="section" id="settings">
+ <h2 class="section-title" data-en="Settings" data-ar="الإعدادات">الإعدادات</h2>
+ <div class="card">
+  <h3 data-en="Workspace settings" data-ar="إعدادات المنصة">إعدادات المنصة</h3>
+  <label data-en="Workspace name" data-ar="اسم المنصة">اسم المنصة</label>
+  <input value="REHOK AI" disabled>
+  <label data-en="Language" data-ar="اللغة">اللغة</label>
+  <button class="btn secondary" onclick="toggleLanguage()">تغيير اللغة / Change language</button>
+  <hr style="border-color:var(--border);margin:22px 0">
+  <h3>Services</h3>
+  <p class="small">GitHub — Code hosting</p>
+  <p class="small">Supabase — Planned database</p>
+  <p class="small">Cloudflare — Planned backend</p>
+  <p class="small">YouTube API — Planned publishing integration</p>
+ </div>
+</section>
+
+<footer class="small" style="text-align:center;padding:25px">
+ REHOK AI © 2026 · Video Workspace
+</footer>
+</main>
+</div>
+
+<script>
+let lang="ar";
+let projects=JSON.parse(localStorage.getItem("rehok_projects")||"[]");
+let schedules=JSON.parse(localStorage.getItem("rehok_schedules")||"[]");
+
+const titles={
+ home:["لوحة التحكم","Dashboard"],
+ studio:["استوديو الفيديو","AI Video Studio"],
+ videos:["فيديوهاتي","My Videos"],
+ schedule:["جدولة النشر","Scheduler"],
+ youtube:["ربط يوتيوب","YouTube Integration"],
+ settings:["الإعدادات","Settings"]
+};
+
+function showPage(id){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ document.getElementById("pageTitle").textContent=titles[id][lang==="ar"?0:1];
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+
+function toggleLanguage(){lang=lang==="ar"?"en":"ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+ document.getElementById("language").textContent=lang==="ar"?"English":"العربية";
+ document.getElementById("welcome").textContent=lang==="ar"?"مرحبا بك في REHOK AI":"Welcome to REHOK AI";
+ const active=document.querySelector(".section.active");
+ if(active)document.getElementById("pageTitle").textContent=titles[active.id][lang==="ar"?0:1];
+ render();
+}
+function createProject(){
+ const name=document.getElementById("projectName").value.trim();
+ const topic=document.getElementById("topic").value.trim();
+ if(!name){alert(lang==="ar"?"اكتب اسم المشروع أولاً":"Enter a project name first");return}
+ projects.push({name,topic,platform:document.getElementById("platform").value,format:document.getElementById("format").value,date:new Date().toLocaleDateString()});
+ localStorage.setItem("rehok_projects",JSON.stringify(projects));
+ document.getElementById("projectName").value="";
+ document.getElementById("topic").value="";
+ render();showPage("videos");
+}
+function addSchedule(){
+ const title=document.getElementById("scheduleTitle").value.trim();
+ const date=document.getElementById("scheduleDate").value;
+ if(!title||!date){alert(lang==="ar"?"أدخل العنوان والتاريخ":"Enter a title and date");return}
+ schedules.push({title,date,platform:document.getElementById("schedulePlatform").value});
+ localStorage.setItem("rehok_schedules",JSON.stringify(schedules));
+ document.getElementById("scheduleTitle").value="";
+ render();
+}
+function render(){
+ document.getElementById("videoCount").textContent=projects.length;
+ document.getElementById("projectCount").textContent=projects.length;
+ document.getElementById("scheduleCount").textContent=schedules.length;
+ document.getElementById("videoTable").innerHTML=projects.map(p=>`<tr><td>${escapeHTML(p.name)}</td><td>${escapeHTML(p.platform)}</td><td>${escapeHTML(p.format)}</td><td>${escapeHTML(p.date)}</td></tr>`).join("");
+ document.getElementById("videoEmpty").style.display=projects.length?"none":"block";
+ document.getElementById("scheduleList").innerHTML=schedules.length?schedules.map(s=>`<p>📅 ${escapeHTML(s.title)} — ${escapeHTML(s.platform)} — ${escapeHTML(s.date)}</p>`).join(""):"لا توجد مواعيد محفوظة.";
+ document.getElementById("activity").textContent=projects.length?projects[projects.length-1].name:"لا توجد نشاطات بعد. ابدأ مشروعك الأول!";
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("language").onclick=toggleLanguage;
+render();
+</script>
+</body>
+</html>
