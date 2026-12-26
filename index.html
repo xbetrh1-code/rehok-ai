@@ -5,173 +5,353 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
 <title>REHOK AI - Creator Studio</title>
+
 <style>
 :root{
---bg:#080d18;--panel:#111b2d;--panel2:#17243a;
---blue:#2589ff;--text:#f1f5ff;--muted:#91a1ba;
---border:#263650;--green:#48d6a0;
+--bg:#080d18;
+--panel:#111b2d;
+--panel2:#17243a;
+--blue:#2589ff;
+--text:#f1f5ff;
+--muted:#91a1ba;
+--border:#263650;
+--green:#48d6a0;
 }
 *{box-sizing:border-box}
 body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;line-height:1.6
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+line-height:1.6;
 }
 .container{width:min(1050px,92%);margin:auto}
 header{
-padding:16px 0;border-bottom:1px solid var(--border);
-background:#080d18;position:sticky;top:0;z-index:5
+padding:16px 0;
+border-bottom:1px solid var(--border);
+background:#080d18;
+position:sticky;
+top:0;
+z-index:5;
 }
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+}
 .logo{font-size:24px;font-weight:900}
 .logo span{color:var(--blue)}
 button,a{cursor:pointer;font:inherit}
 button{
-border:0;border-radius:9px;padding:12px 18px;
-background:var(--blue);color:white;font-weight:bold
+border:0;
+border-radius:9px;
+padding:12px 18px;
+background:var(--blue);
+color:white;
+font-weight:bold;
 }
 button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:var(--panel2);border:1px solid var(--border)}
+.secondary{
+background:var(--panel2);
+border:1px solid var(--border);
+}
 .hero{text-align:center;padding:75px 15px}
-.hero h1{font-size:clamp(38px,7vw,65px);line-height:1.1}
+.hero h1{
+font-size:clamp(38px,7vw,65px);
+line-height:1.1;
+}
 .hero h1 span{color:var(--blue)}
 .muted{color:var(--muted)}
 .card{
-background:var(--panel);border:1px solid var(--border);
-border-radius:15px;padding:24px;margin:18px 0
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:15px;
+padding:24px;
+margin:18px 0;
 }
 .auth-card{max-width:440px;margin:35px auto}
 input{
-width:100%;padding:14px;margin:8px 0 15px;
-border:1px solid var(--border);border-radius:8px;
-background:#080d18;color:white;font-size:16px
+width:100%;
+padding:14px;
+margin:8px 0 15px;
+border:1px solid var(--border);
+border-radius:8px;
+background:#080d18;
+color:white;
+font-size:16px;
 }
 label{font-size:14px;color:#c0cce0}
 .full{width:100%}
 .hidden{display:none!important}
-.message{padding:12px;border-radius:8px;margin:12px 0;font-size:14px}
+.message{
+padding:12px;
+border-radius:8px;
+margin:12px 0;
+font-size:14px;
+overflow-wrap:anywhere;
+}
 .success{background:#123c32;color:#8ef0c6}
 .error{background:#421e2a;color:#ffb2c0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.feature{background:var(--panel);padding:20px;border:1px solid var(--border);border-radius:12px}
-footer{padding:30px 0;color:var(--muted);text-align:center}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+.feature{
+background:var(--panel);
+padding:20px;
+border:1px solid var(--border);
+border-radius:12px;
+}
+footer{
+padding:30px 0;
+color:var(--muted);
+text-align:center;
+}
 a{color:#8ec5ff}
-.top-actions{display:flex;gap:10px;align-items:center}
+.top-actions{
+display:flex;
+gap:10px;
+align-items:center;
+}
 .small{font-size:13px}
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="container nav">
 <div class="logo">REHOK <span>AI</span></div>
 <div class="top-actions">
-<button class="secondary" id="homeBtn">Home</button>
-<button id="logoutBtn" class="hidden">Log out</button>
+<button class="secondary" id="homeBtn" type="button">Home</button>
+<button id="logoutBtn" class="hidden" type="button">Log out</button>
 </div>
 </div>
 </header>
 
 <main>
+
+<!-- HOME PAGE -->
 <section id="homePage">
+
 <div class="hero">
 <p class="muted">✦ YOUR AI CONTENT WORKSPACE</p>
-<h1>Create Better Content.<br><span>Grow Faster.</span></h1>
+
+<h1>
+Create Better Content.<br>
+<span>Grow Faster.</span>
+</h1>
+
 <p class="muted">
 Your all-in-one creator workspace.
 Organize projects, write scripts and plan your content.
 </p>
-<button id="startBtn">Get Started →</button>
+
+<button id="startBtn" type="button">Get Started →</button>
 </div>
 
 <div class="container">
+
 <h2 style="text-align:center">Everything Creators Need</h2>
+
 <div class="grid">
-<div class="feature"><h3>💡 Content Ideas</h3><p class="muted">Discover creative ideas.</p></div>
-<div class="feature"><h3>✍️ AI Script Writer</h3><p class="muted">Prepare video scripts.</p></div>
-<div class="feature"><h3>📱 Social Captions</h3><p class="muted">Prepare captions and hashtags.</p></div>
-<div class="feature"><h3>📅 Content Calendar</h3><p class="muted">Plan your publishing.</p></div>
-<div class="feature"><h3>📁 Projects</h3><p class="muted">Organize your work.</p></div>
-<div class="feature"><h3>📊 Creator Workspace</h3><p class="muted">Manage your content.</p></div>
+
+<div class="feature">
+<h3>💡 Content Ideas</h3>
+<p class="muted">Discover creative ideas.</p>
 </div>
 
-<h2 style="text-align:center;margin-top:50px">Simple Monthly Pricing</h2>
-<div class="grid">
-<div class="feature"><h3>Free</h3><h2>$0 / month</h2><p class="muted">Start creating for free.</p></div>
-<div class="feature"><h3>Creator Pro</h3><h2>$9 / month</h2><p class="muted">For growing creators.</p></div>
-<div class="feature"><h3>Agency</h3><h2>$19 / month</h2><p class="muted">For teams and agencies.</p></div>
+<div class="feature">
+<h3>✍️ AI Script Writer</h3>
+<p class="muted">Prepare video scripts.</p>
 </div>
-<p class="muted small" style="text-align:center">Paid subscriptions are not active yet.</p>
+
+<div class="feature">
+<h3>📱 Social Captions</h3>
+<p class="muted">Prepare captions and hashtags.</p>
+</div>
+
+<div class="feature">
+<h3>📅 Content Calendar</h3>
+<p class="muted">Plan your publishing.</p>
+</div>
+
+<div class="feature">
+<h3>📁 Projects</h3>
+<p class="muted">Organize your work.</p>
+</div>
+
+<div class="feature">
+<h3>📊 Creator Workspace</h3>
+<p class="muted">Manage your content.</p>
+</div>
+
+</div>
+
+<h2 style="text-align:center;margin-top:50px">
+Simple Monthly Pricing
+</h2>
+
+<div class="grid">
+
+<div class="feature">
+<h3>Free</h3>
+<h2>$0 / month</h2>
+<p class="muted">Start creating for free.</p>
+</div>
+
+<div class="feature">
+<h3>Creator Pro</h3>
+<h2>$9 / month</h2>
+<p class="muted">For growing creators.</p>
+</div>
+
+<div class="feature">
+<h3>Agency</h3>
+<h2>$19 / month</h2>
+<p class="muted">For teams and agencies.</p>
+</div>
+
+</div>
+
+<p class="muted small" style="text-align:center">
+Paid subscriptions are not active yet.
+</p>
+
 </div>
 </section>
 
+<!-- AUTH PAGE -->
 <section id="authPage" class="hidden">
-<div class="container">
-<div class="card auth-card">
-<h2 id="authTitle">Create your account</h2>
-<p class="muted" id="authDescription">Join REHOK AI Creator Studio.</p>
 
-<div id="authMessage" class="hidden message"></div>
+<div class="container">
+
+<div class="card auth-card">
+
+<h2 id="authTitle">Create your account</h2>
+
+<p class="muted" id="authDescription">
+Join REHOK AI Creator Studio.
+</p>
+
+<div id="authMessage" class="hidden message" role="status" aria-live="polite"></div>
 
 <form id="authForm">
-<label>Email address</label>
-<input id="email" type="email" placeholder="you@example.com" required autocomplete="email">
 
-<label>Password</label>
-<input id="password" type="password" placeholder="At least 6 characters" minlength="6" required autocomplete="current-password">
+<label for="email">Email address</label>
 
-<button class="full" id="submitBtn" type="submit">Create account</button>
+<input
+id="email"
+type="email"
+placeholder="you@example.com"
+required
+autocomplete="email"
+>
+
+<label for="password">Password</label>
+
+<input
+id="password"
+type="password"
+placeholder="At least 6 characters"
+minlength="6"
+required
+autocomplete="current-password"
+>
+
+<button
+class="full"
+id="submitBtn"
+type="submit"
+>
+Create account
+</button>
+
 </form>
 
 <p class="small muted" style="text-align:center">
 <span id="switchText">Already have an account?</span>
 <a href="#" id="switchMode">Log in</a>
 </p>
-<button class="secondary full" id="backBtn">Back to home</button>
+
+<button class="secondary full" id="backBtn" type="button">
+Back to home
+</button>
+
 </div>
 </div>
 </section>
 
+<!-- DASHBOARD -->
 <section id="dashboardPage" class="hidden">
+
 <div class="container">
+
 <div class="card">
+
 <p class="muted small">YOUR WORKSPACE</p>
+
 <h1>Welcome to REHOK AI 👋</h1>
+
 <p class="muted">You are successfully signed in.</p>
+
 <p id="userEmail"></p>
+
 </div>
 
 <h2>Your Dashboard</h2>
+
 <div class="grid">
-<div class="feature"><h3>📁 My Projects</h3><p class="muted">Your project workspace.</p><p>Coming next.</p></div>
-<div class="feature"><h3>✍️ My Scripts</h3><p class="muted">Your saved scripts.</p><p>Coming next.</p></div>
-<div class="feature"><h3>🎬 My Videos</h3><p class="muted">Your video workspace.</p><p>Coming next.</p></div>
-<div class="feature"><h3>📅 Content Calendar</h3><p class="muted">Your publishing plans.</p><p>Coming next.</p></div>
+
+<div class="feature">
+<h3>📁 My Projects</h3>
+<p class="muted">Your project workspace.</p>
+<p>Coming next.</p>
+</div>
+
+<div class="feature">
+<h3>✍️ My Scripts</h3>
+<p class="muted">Your saved scripts.</p>
+<p>Coming next.</p>
+</div>
+
+<div class="feature">
+<h3>🎬 My Videos</h3>
+<p class="muted">Your video workspace.</p>
+<p>Coming next.</p>
+</div>
+
+<div class="feature">
+<h3>📅 Content Calendar</h3>
+<p class="muted">Your publishing plans.</p>
+<p>Coming next.</p>
+</div>
+
 </div>
 </div>
 </section>
+
 </main>
 
 <footer>© 2026 REHOK AI Creator Studio</footer>
 
 <script type="module">
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL =
-'https://kuldhnppbfdesvdmuqhy.supabase.co';
-
-const SUPABASE_KEY =
-'sb_publishable_ZdsEDaxConjv9g25oIn0JQ_RKbs5kND';
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+let supabase = null;
+let supabaseError = null;
 
 const homePage = document.getElementById('homePage');
 const authPage = document.getElementById('authPage');
 const dashboardPage = document.getElementById('dashboardPage');
+
 const authForm = document.getElementById('authForm');
 const authMessage = document.getElementById('authMessage');
+
 const authTitle = document.getElementById('authTitle');
 const authDescription = document.getElementById('authDescription');
+
 const submitBtn = document.getElementById('submitBtn');
 const switchMode = document.getElementById('switchMode');
 const switchText = document.getElementById('switchText');
@@ -179,130 +359,339 @@ const logoutBtn = document.getElementById('logoutBtn');
 
 let isSignup = true;
 
+/* PAGE CONTROL */
+
 function showPage(page){
+
 homePage.classList.add('hidden');
 authPage.classList.add('hidden');
 dashboardPage.classList.add('hidden');
+
 page.classList.remove('hidden');
+
 window.scrollTo(0,0);
+
 }
 
+/* MESSAGES */
+
 function showMessage(message,type='success'){
+
 authMessage.textContent = message;
 authMessage.className = 'message ' + type;
+
 }
 
 function clearMessage(){
+
 authMessage.className = 'hidden message';
 authMessage.textContent = '';
+
 }
 
+/* AUTH MODE */
+
 function updateMode(){
+
 clearMessage();
-authTitle.textContent = isSignup ? 'Create your account' : 'Welcome back';
+
+authTitle.textContent = isSignup
+? 'Create your account'
+: 'Welcome back';
+
 authDescription.textContent = isSignup
 ? 'Join REHOK AI Creator Studio.'
 : 'Log in to your workspace.';
-submitBtn.textContent = isSignup ? 'Create account' : 'Log in';
+
+submitBtn.textContent = isSignup
+? 'Create account'
+: 'Log in';
+
 switchText.textContent = isSignup
 ? 'Already have an account? '
 : "Don't have an account? ";
-switchMode.textContent = isSignup ? 'Log in' : 'Sign up';
+
+switchMode.textContent = isSignup
+? 'Log in'
+: 'Sign up';
+
 }
 
+/* DASHBOARD */
+
 function showDashboard(user){
+
 showPage(dashboardPage);
-document.getElementById('userEmail').textContent = user.email || '';
+
+document.getElementById('userEmail').textContent =
+user.email || '';
+
 logoutBtn.classList.remove('hidden');
+
 }
 
 function showHome(){
+
 showPage(homePage);
+
 logoutBtn.classList.add('hidden');
+
 }
 
+/* NAVIGATION */
+
 document.getElementById('startBtn').addEventListener('click',()=>{
+
 isSignup = true;
+
 updateMode();
+
 showPage(authPage);
+
+if(supabaseError){
+
+showMessage(
+'Connection problem: ' + supabaseError,
+'error'
+);
+
+}
+
 });
 
 document.getElementById('homeBtn').addEventListener('click',showHome);
+
 document.getElementById('backBtn').addEventListener('click',showHome);
 
 switchMode.addEventListener('click',(event)=>{
+
 event.preventDefault();
+
 isSignup = !isSignup;
+
 updateMode();
+
 });
 
+/* CREATE ACCOUNT AND LOGIN */
+
 authForm.addEventListener('submit',async(event)=>{
+
 event.preventDefault();
+
 clearMessage();
 
+if(!authForm.reportValidity()){
+return;
+}
+
 const email = document.getElementById('email').value.trim();
+
 const password = document.getElementById('password').value;
 
+if(!supabase){
+
+showMessage(
+'Connection unavailable. Please refresh the page and try again. ' +
+(supabaseError || ''),
+'error'
+);
+
+return;
+
+}
+
 submitBtn.disabled = true;
+
 submitBtn.textContent = 'Please wait...';
 
 try{
+
 if(isSignup){
+
 const {data,error} = await supabase.auth.signUp({
-email,
-password,
+
+email:email,
+
+password:password,
+
 options:{
-emailRedirectTo: window.location.origin + window.location.pathname
+
+emailRedirectTo:
+window.location.origin + window.location.pathname
+
 }
+
 });
+
 if(error) throw error;
 
 if(data.session){
+
 showDashboard(data.user);
-}else{
+
 showMessage(
-'Account created. Please check your email and confirm your account before logging in.'
+'Your account has been created successfully.',
+'success'
 );
-}
+
 }else{
+
+showMessage(
+'Account created. Please check your email and confirm your account before logging in.',
+'success'
+);
+
+}
+
+}else{
+
 const {data,error} = await supabase.auth.signInWithPassword({
-email,password
+
+email:email,
+
+password:password
+
 });
+
 if(error) throw error;
+
 showDashboard(data.user);
+
 }
+
 }catch(error){
-showMessage(error.message || 'Something went wrong. Please try again.','error');
+
+console.error('REHOK AI Auth Error:',error);
+
+showMessage(
+error.message || 'Something went wrong. Please try again.',
+'error'
+);
+
 }finally{
+
+/* FIX: Restore the button without clearing the message */
+
 submitBtn.disabled = false;
-updateMode();
+
+submitBtn.textContent = isSignup
+? 'Create account'
+: 'Log in';
+
 }
+
 });
+
+/* LOG OUT */
 
 logoutBtn.addEventListener('click',async()=>{
-const {error} = await supabase.auth.signOut();
-if(error){
-alert(error.message);
+
+if(!supabase){
+showHome();
 return;
 }
+
+logoutBtn.disabled = true;
+
+const {error} = await supabase.auth.signOut();
+
+logoutBtn.disabled = false;
+
+if(error){
+
+alert(error.message);
+
+return;
+
+}
+
 showHome();
+
 });
 
-const {data:{session}} = await supabase.auth.getSession();
+/* SUPABASE INITIALIZATION */
 
-if(session){
-showDashboard(session.user);
+async function initializeSupabase(){
+
+try{
+
+const {createClient} = await import(
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+);
+
+const SUPABASE_URL =
+'https://kuldhnppbfdesvdmuqhy.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_ZdsEDaxConjv9g25oIn0JQ_RKbs5kND';
+
+supabase = createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+/* CHECK EXISTING SESSION */
+
+const {data,error} = await supabase.auth.getSession();
+
+if(error) throw error;
+
+if(data.session){
+
+showDashboard(data.session.user);
+
 }else{
+
 showHome();
+
 }
+
+/* AUTH STATE CHANGES */
 
 supabase.auth.onAuthStateChange((event,session)=>{
+
 if(session){
+
 showDashboard(session.user);
+
 }else if(event === 'SIGNED_OUT'){
+
 showHome();
+
 }
+
 });
+
+}catch(error){
+
+console.error('Supabase initialization error:',error);
+
+supabaseError = error.message || 'Supabase could not be loaded.';
+
+supabase = null;
+
+if(!authPage.classList.contains('hidden')){
+
+showMessage(
+'Could not connect to the account service. Please refresh and try again. ' +
+supabaseError,
+'error'
+);
+
+}
+
+}
+
+}
+
+/* START */
+
+showHome();
+
+initializeSupabase();
+
 </script>
+
 </body>
 </html>
