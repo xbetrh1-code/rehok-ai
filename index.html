@@ -5,630 +5,227 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
 <title>REHOK AI - Creator Studio</title>
-
 <style>
-:root{
---bg:#080d18;
---panel:#111b2d;
---panel2:#17243a;
---blue:#2589ff;
---text:#f1f5ff;
---muted:#91a1ba;
---border:#263650;
---green:#48d6a0;
-}
+:root{--bg:#080d18;--panel:#111b2d;--panel2:#17243a;--blue:#2589ff;--text:#f1f5ff;--muted:#91a1ba;--border:#263650;--green:#48d6a0;--red:#ff7189}
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;line-height:1.6;
-}
-.container{width:min(1050px,92%);margin:auto}
-header{
-padding:16px 0;border-bottom:1px solid var(--border);
-background:#080d18;position:sticky;top:0;z-index:5;
-}
-.nav{
-display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
-.logo{font-size:24px;font-weight:900}
-.logo span{color:var(--blue)}
-button,a{cursor:pointer;font:inherit}
-button{
-border:0;border-radius:9px;padding:12px 18px;
-background:var(--blue);color:white;font-weight:bold;
-}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Arial,sans-serif}
+.container{width:min(1100px,94%);margin:auto}
+header{padding:13px 0;border-bottom:1px solid var(--border);background:#080d18;position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:23px;font-weight:900;white-space:nowrap}.logo span{color:var(--blue)}
+button,a{font:inherit;cursor:pointer}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:bold}
 button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{
-background:var(--panel2);border:1px solid var(--border);
-}
-.danger{background:#9e3048}
-.hero{text-align:center;padding:75px 15px}
-.hero h1{font-size:clamp(38px,7vw,65px);line-height:1.1}
-.hero h1 span{color:var(--blue)}
-.muted{color:var(--muted)}
-.card{
-background:var(--panel);border:1px solid var(--border);
-border-radius:15px;padding:24px;margin:18px 0;
-}
+.secondary{background:var(--panel2);border:1px solid var(--border)}
+.danger{background:#8e2c45}.success-btn{background:#147653}
+.nav-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.hero{text-align:center;padding:65px 12px 48px}.hero h1{font-size:clamp(36px,7vw,62px);line-height:1.12;margin:12px 0}.hero h1 span{color:var(--blue)}
+.muted{color:var(--muted)}.small{font-size:13px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:21px;margin:17px 0}
 .auth-card{max-width:440px;margin:35px auto}
-input,textarea{
-width:100%;padding:14px;margin:8px 0 15px;
-border:1px solid var(--border);border-radius:8px;
-background:#080d18;color:white;font-size:16px;
-font-family:Arial,sans-serif;
-}
-textarea{min-height:100px;resize:vertical}
-label{font-size:14px;color:#c0cce0}
-.full{width:100%}
-.hidden{display:none!important}
-.message{
-padding:12px;border-radius:8px;margin:12px 0;
-font-size:14px;overflow-wrap:anywhere;
-}
-.success{background:#123c32;color:#8ef0c6}
-.error{background:#421e2a;color:#ffb2c0}
-.grid{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:15px;
-}
-.feature{
-background:var(--panel);padding:20px;
-border:1px solid var(--border);border-radius:12px;
-}
-footer{padding:30px 0;color:var(--muted);text-align:center}
-a{color:#8ec5ff}
-.top-actions{display:flex;gap:10px;align-items:center}
-.small{font-size:13px}
-.project-item{
-background:var(--panel2);border:1px solid var(--border);
-padding:16px;border-radius:12px;margin:12px 0;
-}
-.project-item h3{margin:0 0 8px;color:#8ec5ff}
-.project-item p{overflow-wrap:anywhere}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--border);border-radius:8px;background:#080d18;color:white;font-size:16px;font-family:Arial,sans-serif}
+textarea{min-height:120px;resize:vertical}label{font-size:14px;color:#c0cce0;display:block}
+.full{width:100%}.hidden{display:none!important}
+.message{padding:12px;border-radius:8px;margin:12px 0;font-size:14px;overflow-wrap:anywhere}
+.message.success{background:#123c32;color:#8ef0c6}.message.error{background:#421e2a;color:#ffb2c0}.message.info{background:#142d4a;color:#a9d5ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.feature,.stat{background:var(--panel);padding:18px;border:1px solid var(--border);border-radius:12px}
+.feature h3{margin:0 0 7px}.feature p{margin:5px 0}
+footer{padding:28px 0;color:var(--muted);text-align:center}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.project-item,.script-item,.video-item,.calendar-item{background:var(--panel2);border:1px solid var(--border);padding:15px;border-radius:11px;margin:11px 0;overflow-wrap:anywhere}
+.project-item h3,.script-item h3{margin:0 0 7px;color:#8ec5ff}
 .project-date{font-size:12px;color:var(--muted)}
-.section-heading{
-display:flex;justify-content:space-between;
-align-items:center;gap:10px;flex-wrap:wrap;
-}
-@media(max-width:480px){
-.card{padding:17px}
-.top-actions{gap:5px}
-.top-actions button{padding:9px 11px;font-size:13px}
-}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions button{padding:8px 11px;font-size:13px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 0 12px;margin:10px 0}
+.tab{white-space:nowrap;background:var(--panel2);border:1px solid var(--border);color:var(--text)}
+.tab.active{background:var(--blue);border-color:var(--blue)}
+.platform{display:flex;align-items:center;gap:12px}
+.platform-icon{font-size:27px}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#243954;color:#b9d9ff;font-size:11px}
+.badge.green{background:#123c32;color:#8ef0c6}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:10px}
+.script-content{white-space:pre-wrap;max-height:180px;overflow:auto;color:#d5deee}
+.stat strong{font-size:26px;display:block;color:#8ec5ff}
+@media(max-width:600px){.card{padding:16px}.two-col{grid-template-columns:1fr}.nav{align-items:flex-start}.nav-actions button{padding:8px 10px;font-size:13px}.hero{padding-top:45px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="container nav">
-<div class="logo">REHOK <span>AI</span></div>
-<div class="top-actions">
-<button class="secondary" id="homeBtn" type="button">Home</button>
-<button id="logoutBtn" class="hidden" type="button">Log out</button>
-</div>
-</div>
+ <div class="container nav">
+  <div class="logo">REHOK <span>AI</span></div>
+  <div class="nav-actions">
+   <button class="secondary" id="homeBtn" type="button">Home</button>
+   <button class="secondary hidden" id="dashboardBtn" type="button">Workspace</button>
+   <button class="danger hidden" id="logoutBtn" type="button">Log out</button>
+  </div>
+ </div>
 </header>
 
 <main>
-
-<!-- HOME -->
 <section id="homePage">
-<div class="hero">
-<p class="muted">✦ YOUR AI CONTENT WORKSPACE</p>
-<h1>Create Better Content.<br><span>Grow Faster.</span></h1>
-<p class="muted">
-Your all-in-one creator workspace.
-Organize projects, write scripts and plan your content.
-</p>
-<button id="startBtn" type="button">Get Started →</button>
-</div>
-
-<div class="container">
-<h2 style="text-align:center">Everything Creators Need</h2>
-<div class="grid">
-<div class="feature"><h3>💡 Content Ideas</h3><p class="muted">Discover creative ideas.</p></div>
-<div class="feature"><h3>✍️ AI Script Writer</h3><p class="muted">Prepare video scripts.</p></div>
-<div class="feature"><h3>📱 Social Captions</h3><p class="muted">Prepare captions and hashtags.</p></div>
-<div class="feature"><h3>📅 Content Calendar</h3><p class="muted">Plan your publishing.</p></div>
-<div class="feature"><h3>📁 Projects</h3><p class="muted">Organize your work.</p></div>
-<div class="feature"><h3>📊 Creator Workspace</h3><p class="muted">Manage your content.</p></div>
-</div>
-
-<h2 style="text-align:center;margin-top:50px">Simple Monthly Pricing</h2>
-<div class="grid">
-<div class="feature"><h3>Free</h3><h2>$0 / month</h2><p class="muted">Start creating for free.</p></div>
-<div class="feature"><h3>Creator Pro</h3><h2>$9 / month</h2><p class="muted">For growing creators.</p></div>
-<div class="feature"><h3>Agency</h3><h2>$19 / month</h2><p class="muted">For teams and agencies.</p></div>
-</div>
-<p class="muted small" style="text-align:center">Paid subscriptions are not active yet.</p>
-</div>
+ <div class="hero">
+  <p class="muted">✦ ALL-IN-ONE SOCIAL CONTENT WORKSPACE</p>
+  <h1>Create Better Content.<br><span>Grow Everywhere.</span></h1>
+  <p class="muted">Plan and organize content for YouTube, TikTok, Instagram and Facebook.</p>
+  <button id="startBtn" type="button">Get Started →</button>
+ </div>
+ <div class="container">
+  <h2 style="text-align:center">One Workspace. Four Platforms.</h2>
+  <div class="grid">
+   <div class="feature"><h3>▶️ YouTube</h3><p class="muted">Shorts and long-form video planning.</p></div>
+   <div class="feature"><h3>🎵 TikTok</h3><p class="muted">Short video ideas and captions.</p></div>
+   <div class="feature"><h3>📸 Instagram</h3><p class="muted">Reels, posts and stories planning.</p></div>
+   <div class="feature"><h3>📘 Facebook</h3><p class="muted">Page posts and Reels planning.</p></div>
+  </div>
+  <p class="muted small" style="text-align:center;margin:24px 0">REHOK AI is being built step by step. External AI generation and social publishing integrations are not connected yet.</p>
+ </div>
 </section>
 
-<!-- AUTH -->
 <section id="authPage" class="hidden">
-<div class="container">
-<div class="card auth-card">
-<h2 id="authTitle">Create your account</h2>
-<p class="muted" id="authDescription">Join REHOK AI Creator Studio.</p>
-<div id="authMessage" class="hidden message" role="status"></div>
-
-<form id="authForm">
-<label for="email">Email address</label>
-<input id="email" type="email" placeholder="you@example.com" required autocomplete="email">
-
-<label for="password">Password</label>
-<input id="password" type="password" placeholder="At least 6 characters" minlength="6" required autocomplete="current-password">
-
-<button class="full" id="submitBtn" type="submit">Create account</button>
-</form>
-
-<p class="small muted" style="text-align:center">
-<span id="switchText">Already have an account?</span>
-<a href="#" id="switchMode">Log in</a>
-</p>
-<button class="secondary full" id="backBtn" type="button">Back to home</button>
-</div>
-</div>
+ <div class="container"><div class="card auth-card">
+  <h2 id="authTitle">Create your account</h2><p class="muted" id="authDescription">Join REHOK AI Creator Studio.</p>
+  <div id="authMessage" class="hidden message" role="status"></div>
+  <form id="authForm">
+   <label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" required autocomplete="email">
+   <label for="password">Password</label><input id="password" type="password" placeholder="At least 6 characters" minlength="6" required autocomplete="current-password">
+   <button class="full" id="submitBtn" type="submit">Create account</button>
+  </form>
+  <p class="small muted" style="text-align:center"><span id="switchText">Already have an account?</span> <a href="#" id="switchMode">Log in</a></p>
+  <button class="secondary full" id="backBtn" type="button">Back to home</button>
+ </div></div>
 </section>
 
-<!-- DASHBOARD -->
 <section id="dashboardPage" class="hidden">
-<div class="container">
+ <div class="container">
+  <div class="card">
+   <p class="muted small">YOUR WORKSPACE</p><h1>Welcome to REHOK AI 👋</h1>
+   <p class="muted">Your content command center.</p><p id="userEmail"></p>
+   <div class="grid">
+    <div class="stat"><strong id="statProjects">0</strong><span class="muted small">Projects</span></div>
+    <div class="stat"><strong id="statScripts">0</strong><span class="muted small">Scripts</span></div>
+    <div class="stat"><strong id="statVideos">0</strong><span class="muted small">Video records</span></div>
+   </div>
+  </div>
 
-<div class="card">
-<p class="muted small">YOUR WORKSPACE</p>
-<h1>Welcome to REHOK AI 👋</h1>
-<p class="muted">You are successfully signed in.</p>
-<p id="userEmail"></p>
-</div>
+  <div class="tabs" id="workspaceTabs">
+   <button class="tab active" data-tab="projects" type="button">📁 Projects</button>
+   <button class="tab" data-tab="scripts" type="button">✍️ My Scripts</button>
+   <button class="tab" data-tab="studio" type="button">🌐 Social Studio</button>
+   <button class="tab" data-tab="videos" type="button">🎬 My Videos</button>
+   <button class="tab" data-tab="calendar" type="button">📅 Calendar</button>
+  </div>
 
-<!-- PROJECTS -->
-<div class="card">
-<div class="section-heading">
-<h2>📁 My Projects</h2>
-<span class="muted small" id="projectCount">0 projects</span>
-</div>
+  <section id="tab-projects" class="workspace-tab">
+   <div class="card">
+    <div class="section-heading"><h2>📁 My Projects</h2><span class="muted small" id="projectCount">0 projects</span></div>
+    <p class="muted">Create and manage your content projects.</p>
+    <div id="projectMessage" class="hidden message" role="status"></div>
+    <form id="projectForm">
+     <label for="projectName">Project name</label><input id="projectName" maxlength="100" placeholder="Example: غريب الأطوار - YouTube" required>
+     <label for="projectDescription">Project description</label><textarea id="projectDescription" maxlength="1000" placeholder="Describe your project..."></textarea>
+     <button class="full" id="createProjectBtn" type="submit">＋ Create Project</button>
+    </form>
+    <hr><h3>Your Saved Projects</h3><div id="projectsList"><p class="muted">Loading projects...</p></div>
+    <button id="refreshProjectsBtn" class="secondary full" type="button">↻ Refresh Projects</button>
+   </div>
+  </section>
 
-<p class="muted">Create and manage your content projects.</p>
+  <section id="tab-scripts" class="workspace-tab hidden">
+   <div class="card">
+    <div class="section-heading"><h2>✍️ My Scripts</h2><span class="badge green">Supabase storage</span></div>
+    <p class="muted">Create, save, edit and organize scripts inside your projects.</p>
+    <div id="scriptMessage" class="hidden message" role="status"></div>
+    <form id="scriptForm">
+     <input id="scriptId" type="hidden">
+     <label for="scriptProject">Project</label><select id="scriptProject" required><option value="">Choose a project</option></select>
+     <label for="scriptTitle">Script title</label><input id="scriptTitle" maxlength="160" placeholder="Example: أسرار أعماق المحيط">
+     <label for="scriptPlatform">Target platform</label>
+     <select id="scriptPlatform"><option>YouTube Shorts</option><option>YouTube Long Video</option><option>TikTok</option><option>Instagram Reels</option><option>Instagram Post</option><option>Facebook Reels</option><option>Facebook Post</option></select>
+     <label for="scriptContent">Script content</label><textarea id="scriptContent" style="min-height:220px" placeholder="اكتب السكريبت ديالك هنا..." required></textarea>
+     <div class="actions"><button id="saveScriptBtn" type="submit">💾 Save Script</button><button class="secondary" id="resetScriptBtn" type="button">Clear</button></div>
+    </form>
+    <hr>
+    <div class="section-heading"><h3>Saved Scripts</h3><button class="secondary" id="refreshScriptsBtn" type="button">↻ Refresh</button></div>
+    <input id="scriptSearch" placeholder="Search scripts...">
+    <div id="scriptsList"><div class="empty">Loading scripts...</div></div>
+   </div>
+   <div class="card">
+    <h3>💡 Script starter assistant</h3>
+    <p class="muted small">Creates a fill-in outline in your browser. This is a writing template, not a connected generative AI service.</p>
+    <label for="ideaTopic">Video topic</label><input id="ideaTopic" placeholder="مثلاً: أسرار غامضة من أعماق المحيط">
+    <label for="ideaLanguage">Language</label><select id="ideaLanguage"><option value="darija">الدارجة المغربية</option><option value="arabic">العربية</option><option value="english">English</option><option value="french">Français</option></select>
+    <button class="secondary full" id="makeOutlineBtn" type="button">✨ Create script outline</button>
+   </div>
+  </section>
 
-<div id="projectMessage" class="hidden message" role="status"></div>
+  <section id="tab-studio" class="workspace-tab hidden">
+   <div class="card"><h2>🌐 Social Media Studio</h2><p class="muted">Prepare content for each platform. Account authorization and automatic publishing are not connected yet.</p>
+    <div class="grid">
+     <div class="feature"><div class="platform"><span class="platform-icon">▶️</span><h3>YouTube</h3></div><span class="badge">Not connected</span><p class="muted small">Shorts, long videos, titles and descriptions.</p><button class="secondary full" data-platform="YouTube" type="button">Prepare content</button></div>
+     <div class="feature"><div class="platform"><span class="platform-icon">🎵</span><h3>TikTok</h3></div><span class="badge">Not connected</span><p class="muted small">Vertical videos, hooks and hashtags.</p><button class="secondary full" data-platform="TikTok" type="button">Prepare content</button></div>
+     <div class="feature"><div class="platform"><span class="platform-icon">📸</span><h3>Instagram</h3></div><span class="badge">Not connected</span><p class="muted small">Reels, captions, posts and stories.</p><button class="secondary full" data-platform="Instagram" type="button">Prepare content</button></div>
+     <div class="feature"><div class="platform"><span class="platform-icon">📘</span><h3>Facebook</h3></div><span class="badge">Not connected</span><p class="muted small">Page posts, Reels and captions.</p><button class="secondary full" data-platform="Facebook" type="button">Prepare content</button></div>
+    </div>
+    <div id="platformNotice" class="message info">Choose a platform to prepare a content draft.</div>
+    <button class="full" id="goScriptsBtn" type="button">Open My Scripts</button>
+   </div>
+   <div class="card"><h3>🔐 Social account connections</h3><p class="muted small">Later, we will add secure OAuth connections using each platform's official developer tools. Never paste your social media passwords into REHOK AI.</p></div>
+  </section>
 
-<form id="projectForm">
-<label for="projectName">Project name</label>
-<input id="projectName" type="text" maxlength="100" placeholder="Example: غريب الأطوار - YouTube" required>
+  <section id="tab-videos" class="workspace-tab hidden">
+   <div class="card"><h2>🎬 My Videos</h2><p class="muted">Keep a simple list of your video files or published video links. Records on this page are stored in this browser only.</p>
+    <div id="videoMessage" class="hidden message" role="status"></div>
+    <form id="videoForm">
+     <label for="videoTitle">Video title</label><input id="videoTitle" required placeholder="Video title">
+     <label for="videoUrl">Video URL (optional)</label><input id="videoUrl" type="url" placeholder="https://...">
+     <label for="videoPlatform">Platform</label><select id="videoPlatform"><option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Other</option></select>
+     <button class="full" type="submit">＋ Add video record</button>
+    </form>
+    <div id="videosList"></div>
+   </div>
+  </section>
 
-<label for="projectDescription">Project description</label>
-<textarea id="projectDescription" maxlength="1000" placeholder="Describe your project..."></textarea>
-
-<button type="submit" id="createProjectBtn" class="full">＋ Create Project</button>
-</form>
-
-<hr style="border-color:var(--border);margin:25px 0">
-
-<h3>Your Saved Projects</h3>
-<div id="projectsList">
-<p class="muted">Loading projects...</p>
-</div>
-<button id="refreshProjectsBtn" class="secondary full" type="button">↻ Refresh Projects</button>
-</div>
-
-<h2>More Workspace Tools</h2>
-<div class="grid">
-<div class="feature">
-<h3>✍️ My Scripts</h3>
-<p class="muted">Your saved scripts.</p>
-<p>Coming next.</p>
-</div>
-<div class="feature">
-<h3>🎬 My Videos</h3>
-<p class="muted">Your video workspace.</p>
-<p>Coming next.</p>
-</div>
-<div class="feature">
-<h3>📅 Content Calendar</h3>
-<p class="muted">Your publishing plans.</p>
-<p>Coming next.</p>
-</div>
-</div>
-
-</div>
+  <section id="tab-calendar" class="workspace-tab hidden">
+   <div class="card"><h2>📅 Content Calendar</h2><p class="muted">Plan your next posts. Calendar entries are stored in this browser on this device.</p>
+    <div id="calendarMessage" class="hidden message" role="status"></div>
+    <form id="calendarForm">
+     <label for="calendarTitle">Content title</label><input id="calendarTitle" required placeholder="What will you publish?">
+     <div class="two-col"><div><label for="calendarDate">Publish date</label><input id="calendarDate" type="date" required></div><div><label for="calendarPlatform">Platform</label><select id="calendarPlatform"><option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Facebook</option></select></div></div>
+     <button class="full" type="submit">＋ Add to calendar</button>
+    </form>
+    <div id="calendarList"></div>
+   </div>
+  </section>
+ </div>
 </section>
-
 </main>
-
 <footer>© 2026 REHOK AI Creator Studio</footer>
 
 <script type="module">
-
-let supabase = null;
-let supabaseError = null;
-let currentUser = null;
-
-const homePage = document.getElementById('homePage');
-const authPage = document.getElementById('authPage');
-const dashboardPage = document.getElementById('dashboardPage');
-
-const authForm = document.getElementById('authForm');
-const authMessage = document.getElementById('authMessage');
-const authTitle = document.getElementById('authTitle');
-const authDescription = document.getElementById('authDescription');
-const submitBtn = document.getElementById('submitBtn');
-const switchMode = document.getElementById('switchMode');
-const switchText = document.getElementById('switchText');
-const logoutBtn = document.getElementById('logoutBtn');
-
-const projectForm = document.getElementById('projectForm');
-const projectMessage = document.getElementById('projectMessage');
-const projectsList = document.getElementById('projectsList');
-const projectCount = document.getElementById('projectCount');
-const createProjectBtn = document.getElementById('createProjectBtn');
-
-let isSignup = true;
-
-/* PAGE CONTROL */
-
-function showPage(page){
-homePage.classList.add('hidden');
-authPage.classList.add('hidden');
-dashboardPage.classList.add('hidden');
-page.classList.remove('hidden');
-window.scrollTo(0,0);
-}
-
-/* MESSAGES */
-
-function showMessage(message,type='success'){
-authMessage.textContent = message;
-authMessage.className = 'message ' + type;
-}
-
-function clearMessage(){
-authMessage.className = 'hidden message';
-authMessage.textContent = '';
-}
-
-function showProjectMessage(message,type='success'){
-projectMessage.textContent = message;
-projectMessage.className = 'message ' + type;
-}
-
-function clearProjectMessage(){
-projectMessage.textContent = '';
-projectMessage.className = 'hidden message';
-}
-
-/* AUTH MODE */
-
-function updateMode(){
-clearMessage();
-
-authTitle.textContent = isSignup ? 'Create your account' : 'Welcome back';
-authDescription.textContent = isSignup
-? 'Join REHOK AI Creator Studio.'
-: 'Log in to your workspace.';
-
-submitBtn.textContent = isSignup ? 'Create account' : 'Log in';
-
-switchText.textContent = isSignup
-? 'Already have an account? '
-: "Don't have an account? ";
-
-switchMode.textContent = isSignup ? 'Log in' : 'Sign up';
-}
-
-/* DASHBOARD */
-
-function showDashboard(user){
-currentUser = user;
-showPage(dashboardPage);
-
-document.getElementById('userEmail').textContent = user.email || '';
-logoutBtn.classList.remove('hidden');
-
-loadProjects();
-}
-
-function showHome(){
-showPage(homePage);
-logoutBtn.classList.add('hidden');
-}
-
-/* NAVIGATION */
-
-document.getElementById('startBtn').addEventListener('click',()=>{
-isSignup = true;
-updateMode();
-showPage(authPage);
-
-if(supabaseError){
-showMessage('Connection problem: ' + supabaseError,'error');
-}
-});
-
-document.getElementById('homeBtn').addEventListener('click',showHome);
-document.getElementById('backBtn').addEventListener('click',showHome);
-
-switchMode.addEventListener('click',(event)=>{
-event.preventDefault();
-isSignup = !isSignup;
-updateMode();
-});
-
-/* ACCOUNT */
-
-authForm.addEventListener('submit',async(event)=>{
-event.preventDefault();
-clearMessage();
-
-if(!authForm.reportValidity()) return;
-
-const email = document.getElementById('email').value.trim();
-const password = document.getElementById('password').value;
-
-if(!supabase){
-showMessage('Connection unavailable. Please refresh and try again. ' + (supabaseError || ''),'error');
-return;
-}
-
-submitBtn.disabled = true;
-submitBtn.textContent = 'Please wait...';
-
-try{
-if(isSignup){
-const {data,error} = await supabase.auth.signUp({
-email:email,
-password:password,
-options:{
-emailRedirectTo:window.location.origin + window.location.pathname
-}
-});
-
-if(error) throw error;
-
-if(data.session){
-showDashboard(data.user);
-}else{
-showMessage('Account created. Please check your email and confirm your account before logging in.','success');
-}
-}else{
-const {data,error} = await supabase.auth.signInWithPassword({
-email:email,
-password:password
-});
-
-if(error) throw error;
-showDashboard(data.user);
-}
-}catch(error){
-console.error('REHOK AI Auth Error:',error);
-showMessage(error.message || 'Something went wrong. Please try again.','error');
-}finally{
-submitBtn.disabled = false;
-submitBtn.textContent = isSignup ? 'Create account' : 'Log in';
-}
-});
-
-/* CREATE PROJECT */
-
-projectForm.addEventListener('submit',async(event)=>{
-event.preventDefault();
-clearProjectMessage();
-
-if(!supabase || !currentUser){
-showProjectMessage('Please log in again.','error');
-return;
-}
-
-const name = document.getElementById('projectName').value.trim();
-const description = document.getElementById('projectDescription').value.trim();
-
-if(!name){
-showProjectMessage('Please enter a project name.','error');
-return;
-}
-
-createProjectBtn.disabled = true;
-createProjectBtn.textContent = 'Saving...';
-
-try{
-const {error} = await supabase
-.from('projects')
-.insert({
-user_id:currentUser.id,
-name:name,
-description:description
-});
-
-if(error) throw error;
-
-projectForm.reset();
-showProjectMessage('Your project has been saved successfully!','success');
-await loadProjects();
-
-}catch(error){
-console.error('Create project error:',error);
-showProjectMessage(error.message || 'Could not save project.','error');
-}finally{
-createProjectBtn.disabled = false;
-createProjectBtn.textContent = '＋ Create Project';
-}
-});
-
-/* LOAD PROJECTS */
-
-async function loadProjects(){
-
-if(!supabase || !currentUser){
-projectsList.innerHTML = '<p class="muted">Please log in to view projects.</p>';
-return;
-}
-
-projectsList.innerHTML = '<p class="muted">Loading projects...</p>';
-
-try{
-const {data,error} = await supabase
-.from('projects')
-.select('id,name,description,created_at')
-.order('created_at',{ascending:false});
-
-if(error) throw error;
-
-projectCount.textContent = data.length + (data.length === 1 ? ' project' : ' projects');
-
-if(!data.length){
-projectsList.innerHTML = '<p class="muted">No projects yet. Create your first project above! 🚀</p>';
-return;
-}
-
-projectsList.innerHTML = '';
-
-data.forEach(project=>{
-const item = document.createElement('div');
-item.className = 'project-item';
-
-const heading = document.createElement('h3');
-heading.textContent = '📁 ' + project.name;
-
-const description = document.createElement('p');
-description.className = 'muted';
-description.textContent = project.description || 'No description provided.';
-
-const date = document.createElement('p');
-date.className = 'project-date';
-date.textContent = project.created_at
-? 'Created: ' + new Date(project.created_at).toLocaleDateString()
-: '';
-
-const deleteButton = document.createElement('button');
-deleteButton.className = 'danger';
-deleteButton.type = 'button';
-deleteButton.textContent = 'Delete Project';
-
-deleteButton.addEventListener('click',()=>{
-deleteProject(project.id,deleteButton);
-});
-
-item.append(heading,description,date,deleteButton);
-projectsList.appendChild(item);
-});
-
-}catch(error){
-console.error('Load projects error:',error);
-projectsList.innerHTML = '<p class="muted">Could not load projects: ' + error.message + '</p>';
-}
-}
-
-/* DELETE PROJECT */
-
-async function deleteProject(projectId,button){
-
-if(!confirm('Are you sure you want to delete this project?')) return;
-
-button.disabled = true;
-button.textContent = 'Deleting...';
-
-try{
-const {error} = await supabase
-.from('projects')
-.delete()
-.eq('id',projectId);
-
-if(error) throw error;
-
-showProjectMessage('Project deleted successfully.','success');
-await loadProjects();
-
-}catch(error){
-console.error('Delete project error:',error);
-showProjectMessage(error.message || 'Could not delete project.','error');
-button.disabled = false;
-button.textContent = 'Delete Project';
-}
-}
-
-/* REFRESH */
-
-document.getElementById('refreshProjectsBtn').addEventListener('click',()=>{
-clearProjectMessage();
-loadProjects();
-});
-
-/* LOG OUT */
-
-logoutBtn.addEventListener('click',async()=>{
-if(!supabase){
-showHome();
-return;
-}
-
-logoutBtn.disabled = true;
-
-const {error} = await supabase.auth.signOut();
-
-logoutBtn.disabled = false;
-
-if(error){
-alert(error.message);
-return;
-}
-
-currentUser = null;
-showHome();
-});
-
-/* SUPABASE INITIALIZATION */
-
-async function initializeSupabase(){
-
-try{
-const {createClient} = await import(
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
-);
-
-const SUPABASE_URL =
-'https://kuldhnppbfdesvdmuqhy.supabase.co';
-
-const SUPABASE_KEY =
-'sb_publishable_ZdsEDaxConjv9g25oIn0JQ_RKbs5kND';
-
-supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
-
-const {data,error} = await supabase.auth.getSession();
-
-if(error) throw error;
-
-if(data.session){
-showDashboard(data.session.user);
-}else{
-showHome();
-}
-
-supabase.auth.onAuthStateChange((event,session)=>{
-if(session){
-showDashboard(session.user);
-}else if(event === 'SIGNED_OUT'){
-currentUser = null;
-showHome();
-}
-});
-
-}catch(error){
-console.error('Supabase initialization error:',error);
-supabaseError = error.message || 'Supabase could not be loaded.';
-supabase = null;
-
-if(!authPage.classList.contains('hidden')){
-showMessage('Could not connect to the account service. ' + supabaseError,'error');
-}
-}
-}
-
-/* START */
-
-showHome();
-initializeSupabase();
-
-</script>
-</body>
-</html>
+let supabase=null,currentUser=null,isSignup=true,projectsCache=[],scriptsCache=[];
+const $=id=>document.getElementById(id);
+const pages=['homePage','authPage','dashboardPage'];
+function showPage(id){pages.forEach(p=>$(p).classList.toggle('hidden',p!==id));window.scrollTo(0,0)}
+function message(id,text,type='success'){const el=$(id);el.textContent=text;el.className='message '+type}
+function clearMessage(id){$(id).textContent='';$(id).className='hidden message'}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setLoggedIn(user){currentUser=user;$('userEmail').textContent=user.email||'';$('logoutBtn').classList.remove('hidden');$('dashboardBtn').classList.remove('hidden');showPage('dashboardPage');loadProjects()}
+function showHome(){showPage('homePage');$('logoutBtn').classList.add('hidden');$('dashboardBtn').classList.add('hidden')}
+function switchTab(name){document.querySelectorAll('.workspace-tab').forEach(s=>s.classList.toggle('hidden',s.id!=='tab-'+name));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(name==='scripts')loadScripts();if(name==='projects')loadProjects();if(name==='videos')renderVideos();if(name==='calendar')renderCalendar();window.scrollTo(0,0)}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+$('homeBtn').addEventListener('click',showHome);$('dashboardBtn').addEventListener('click',()=>{showPage('dashboardPage');switchTab('projects')});
+$('startBtn').addEventListener('click',()=>{isSignup=true;updateAuthMode();showPage('authPage')});
+$('backBtn').addEventListener('click',showHome);
+$('switchMode').addEventListener('click',e=>{e.preventDefault();isSignup=!isSignup;updateAuthMode()});
+function updateAuthMode(){clearMessage('authMessage');$('authTitle').textContent=isSignup?'Create your account':'Welcome back';$('authDescription').textContent=isSignup?'Join REHOK AI Creator Studio.':'Log in to your workspace.';$('submitBtn').textContent=isSignup?'Create account':'Log in';$('switchText').textContent=isSignup?'Already have an account? ':"Don't have an account? ";$('switchMode').textContent=isSignup?'Log in':'Sign up'}
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('authMessage');if(!supabase){message('authMessage','Supabase is not available. Refresh and try again.','error');return}const email=$('email').value.trim(),password=$('password').value;$('submitBtn').disabled=true;$('submitBtn').textContent='Please wait...';try{if(isSignup){const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(data.session)setLoggedIn(data.user);else message('authMessage','Account created. Check your email and confirm your account before logging in.')}else{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;setLoggedIn(data.user)}}catch(err){message('authMessage',err.message||'Authentication failed.','error')}finally{$('submitBtn').disabled=false;$('submitBtn').textContent=isSignup?'Create account':'Log in'}});
+$('logoutBtn').addEventListener('click',async()=>{if(!supabase)return;const {error}=await supabase.auth.signOut();if(error){alert(error.message);return}currentUser=null;showHome()});
+
+/* PROJECTS: uses existing public.projects columns id,user_id,name,description,created_at */
+$('projectForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('projectMessage');if(!supabase||!currentUser)return message('projectMessage','Please log in again.','error');const name=$('projectName').value.trim(),description=$('projectDescription').value.trim();if(!name)return message('projectMessage','Enter a project name.','error');$('createProjectBtn').disabled=true;try{const {error}=await supabase.from('projects').insert({user_id:currentUser.id,name,description});if(error)throw error;$('projectForm').reset();message('projectMessage','Project saved successfully.');await loadProjects()}catch(err){message('projectMessage',err.message,'error')}finally{$('createProjectBtn').disabled=false}});
+async function loadProjects(){if(!supabase||!currentUser)return; $('projectsList').innerHTML='<p class="muted">Loading projects...</p>';try{const {data,error}=await supabase.from('projects').select('id,name,description,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false});if(error)throw error;projectsCache=data||[];$('projectCount').textContent=projectsCache.length+(projectsCache.length===1?' project':' projects');$('statProjects').textContent=projectsCache.length;renderProjects();populateProjectSelect();}catch(err){$('projectsList').textContent='Could not load projects: '+err.message}}
+function renderProjects(){if(!projectsCache.length){$('projectsList').innerHTML='<div class="empty">No projects yet. Create your first project above.</div>';return}$('projectsList').innerHTML='';projectsCache.forEach(p=>{const el=document.createElement('div');el.className='project-item';const h=document.createElement('h3');h.textContent='📁 '+p.name;const d=document.createElement('p');d.className='muted';d.textContent=p.description||'No description provided.';const date=do
